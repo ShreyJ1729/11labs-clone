@@ -1,26 +1,221 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ================================================================
+   ElevenLabs design tokens — extracted from elevenlabs.io
+   ================================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-sans: var(--font-inter), Inter, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), "Geist", Inter, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+
+  /* Container */
+  --container-width: min(100%, 81.5rem);
+
+  /* Page background */
+  --color-eggshell: #fdfcfc;
+  --color-page: #fdfcfc;
+
+  /* Neutral scale */
+  --color-neutral-50: #f2f2f2;
+  --color-neutral-100: #e5e5e5;
+  --color-neutral-200: #dcdcdc;
+  --color-neutral-300: #bdbdbd;
+  --color-neutral-400: #949494;
+  --color-neutral-500: #767676;
+  --color-neutral-600: #6e6e6e;
+  --color-neutral-700: #525252;
+  --color-neutral-800: #464646;
+  --color-neutral-900: #3d3d3d;
+  --color-neutral-950: #1c1c1c;
+
+  /* Brand color scales (matching elevenlabs.io) */
+  --color-blue-50: #f2f5fc;
+  --color-blue-100: #e1e8f9;
+  --color-blue-300: #a1baec;
+  --color-blue-500: #5d79df;
+  --color-blue-600: #4056ce;
+  --color-blue-800: #384094;
+
+  --color-cyan-100: #d3f4fa;
+  --color-cyan-300: #74d9ec;
+  --color-cyan-500: #19a2c1;
+  --color-cyan-700: #1a6984;
+
+  --color-green-100: #d1fae3;
+  --color-green-300: #6ee7b1;
+  --color-green-500: #10b978;
+  --color-green-700: #047851;
+
+  --color-magenta-100: #fbe4fb;
+  --color-magenta-300: #f0b2ea;
+  --color-magenta-500: #d65cc8;
+  --color-magenta-700: #973086;
+
+  --color-orange-100: #feecd6;
+  --color-orange-300: #f9b778;
+  --color-orange-500: #f36f1c;
+  --color-orange-700: #bd3f11;
+
+  --color-purple-100: #f6ebfc;
+  --color-purple-300: #e1bef4;
+  --color-purple-500: #c47de5;
+  --color-purple-700: #9139b7;
+
+  --color-red-100: #fde4e3;
+  --color-red-300: #faaba7;
+  --color-red-500: #eb524b;
+  --color-red-700: #b52720;
+
+  --color-teal-100: #cef8ef;
+  --color-teal-300: #66e1cc;
+  --color-teal-500: #1fad9d;
+  --color-teal-700: #166f67;
+
+  --color-yellow-100: #faf9c7;
+  --color-yellow-300: #efde44;
+  --color-yellow-500: #dab718;
+
+  /* Border / overlay tokens */
+  --color-border-subtle: rgba(0, 0, 0, 0.08);
+  --color-border-overlay: rgba(0, 0, 0, 0.06);
+  --color-overlay-darker: rgba(0, 0, 0, 0.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --page-background: #fdfcfc;
+  --container-gutter: 1.25rem;
+  --content-pad: 3.75rem;
+  --nav-height: 4rem;
+}
+
+html, body {
+  background: var(--page-background);
+  color: #000;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+/* Display typography helpers */
+.font-display { font-family: var(--font-display); }
+.font-sans    { font-family: var(--font-sans); }
+.font-mono    { font-family: var(--font-mono); }
+
+/* ElevenLabs uses very tight, light display headings */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.025em; }
+h1 { line-height: 0.95; }
+h2 { line-height: 1.05; }
+
+/* Container */
+.container-el {
+  width: 100%;
+  max-width: 81.5rem;
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+@media (min-width: 768px) {
+  .container-el { padding-inline: 3rem; }
+}
+
+/* Vertical guide lines — left/right border on the main column (a signature of EL design) */
+.col-borders {
+  position: relative;
+}
+.col-borders::before,
+.col-borders::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.col-borders::before { left: var(--container-gutter); }
+.col-borders::after  { right: var(--container-gutter); }
+@media (min-width: 768px) {
+  .col-borders::before { left: 3rem; }
+  .col-borders::after  { right: 3rem; }
+}
+
+/* Subtle dotted divider used between borders + content */
+.dot-corner::before,
+.dot-corner::after {
+  content: '';
+  position: absolute;
+  width: 5px; height: 5px;
+  background: #000;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Marquee animation for logo row */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+/* Nav slide-down */
+@keyframes slideDownNav {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Soft fade-in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+/* Pill button (used everywhere) */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.125rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+.btn-pill-primary {
+  background: #000;
+  color: #fff;
+}
+.btn-pill-primary:hover { background: #1c1c1c; }
+.btn-pill-secondary {
+  background: transparent;
+  color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+.btn-pill-secondary:hover { background: rgba(0, 0, 0, 0.04); }
+
+/* Scrollbar hide */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Section base spacing */
+.section-pad {
+  padding-block: 4rem;
+}
+@media (min-width: 768px) {
+  .section-pad { padding-block: 6rem; }
 }
